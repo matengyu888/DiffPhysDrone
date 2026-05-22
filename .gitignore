@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+
+runs/
+checkpoint*.pth
+
+src/build/
+src/*.so

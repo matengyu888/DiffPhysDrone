@@ -1,0 +1,12 @@
+--single
+--speed_mtp 5
+--coef_v 1.5
+--coef_speed 0.3
+--coef_v_pred 1.0
+--coef_collide 1.0
+--coef_obj_avoidance 0.5
+--coef_d_acc 0.003
+--coef_d_jerk 0.0003
+--timesteps 180
+--cam_angle 20
+--fov_x_half_tan 0.82
