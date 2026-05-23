@@ -138,9 +138,9 @@ for i in pbar:
         fwd = F.normalize(fwd, 2, -1)
         R = torch.stack([fwd, torch.cross(up, fwd), up], -1)
 
-        target_v_norm = torch.norm(target_v_raw, 2, -1, keepdim=True)
+        target_v_norm = torch.norm(target_v_raw, 2, -1, keepdim=True).clamp_min(1e-6)
         target_v_unit = target_v_raw / target_v_norm
-        target_v = target_v_unit * torch.minimum(target_v_norm, env.max_speed)
+        target_v = target_v_unit * env.max_speed
         state = [
             torch.squeeze(target_v[:, None] @ R, 1),
             env.R[:, 2],
